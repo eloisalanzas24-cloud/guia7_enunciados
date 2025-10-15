@@ -1,0 +1,23 @@
+default: &default
+  adapter: mysql2
+  encoding: utf8
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  timeout: 5000
+  username: debian
+  password: ruby1
+  host: 127.0.0.1
+  port: 3306
+
+development:
+  <<: *default
+  database: RoR
+
+test:
+  <<: *default
+  database: RoR_test
+
+production:
+  <<: *default
+  database: RoR_production
+  username: <%= ENV["ROR_DB_USER"] || "debian" %>
+  password: <%= ENV["ROR_DB_PASS"] || "ruby1" %>
